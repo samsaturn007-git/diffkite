@@ -18,7 +18,10 @@ jobs:
       - run: npm run check
       - run: npm run package
       - run: npm test
-      - run: git diff --exit-code -- dist
+      - name: Verify the CLI and standalone skill are up to date
+        run: |
+          git diff --exit-code -- dist skills/diffkite
+          test -z "$(git ls-files --others --exclude-standard -- dist skills/diffkite)"
       - name: Verify release files and install the CLI without registry access
         run: |
           (cd release && sha256sum --check SHA256SUMS.txt)

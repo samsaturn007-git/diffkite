@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test, { type TestContext } from 'node:test'
@@ -47,6 +47,26 @@ test('demo uses a disposable checkout, protects the caller and can keep a workin
   assert.deepEqual(readdirSync(cwd).sort(), ['.git', 'auth.test.ts', 'auth.ts'])
   assert.equal(run(cli, 'demo', '--staged').status, 1)
   assert.equal(run(cli, 'review', '--path').status, 1)
+})
+
+test('the standalone skills.sh directory runs without the rest of the repository', t => {
+  const { home, run } = workspace(t)
+  const skill = join(home, '.agents/skills/diffkite')
+  cpSync(join(import.meta.dirname, '../skills/diffkite'), skill, { recursive: true })
+  const result = run(join(skill, 'scripts/diffkite.mjs'), 'review', '--json')
+  assert.equal(result.status, 0, result.stderr)
+  const report: Guide = JSON.parse(result.stdout)
+  assert.equal(report.files[0]?.edit, 'auth-enforcement')
+  assert.ok(report.impact.edges.some(edge => edge.importer === 'auth.test.ts' && edge.target === 'auth.ts'))
+
+  // Compare every shipped file with the existing offline installer's output.
+  const setup = run(cli, 'setup', '--agent', 'claude')
+  assert.equal(setup.status, 0, setup.stderr)
+  const other = join(home, '.claude/skills/diffkite')
+  const files: Record<string, string> = JSON.parse(readFileSync(join(other, '.diffkite-install.json'), 'utf8'))
+  for (const file of Object.keys(files)) {
+    assert.ok(readFileSync(join(skill, file)).equals(readFileSync(join(other, file))), file)
+  }
 })
 
 test('portable installer works offline, passes a handoff between agents and protects existing skills', t => {

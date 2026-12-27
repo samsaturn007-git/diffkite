@@ -1,2 +1,4 @@
 dist/** linguist-generated=true
 dist/*.wasm binary
+skills/diffkite/runtime/** linguist-generated=true
+skills/diffkite/runtime/*.wasm binary
