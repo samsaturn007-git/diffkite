@@ -2,7 +2,7 @@
 
 **Diffkite** ranks the files in a Git diff, shows which code calls them, and checks the changes against your original request. Start in the terminal, open the local dashboard, or pick up the same review in Claude Code or Codex.
 
-[Install](#install) · [40-second walkthrough](#why-does-pickup-cost-6) · [Terminal demo](#terminal-demo) · [Claude Code and Codex](#claude-code-and-codex) · [GitHub PRs](#review-a-pull-request) · [Releases](https://github.com/samsaturn007-git/diffkite/releases)
+[Website](https://samsaturn007-git.github.io/diffkite/) · [Install](#install) · [40-second walkthrough](#why-does-pickup-cost-6) · [Terminal demo](#terminal-demo) · [Claude Code and Codex](#claude-code-and-codex) · [GitHub PRs](#review-a-pull-request) · [Releases](https://github.com/samsaturn007-git/diffkite/releases)
 
 ## Install
 
