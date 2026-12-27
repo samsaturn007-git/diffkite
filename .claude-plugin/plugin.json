@@ -1,0 +1,7 @@
+{
+  "name": "diffkite",
+  "version": "0.2.0",
+  "description": "Review Git changes, verify requirements and hand off work between coding agents.",
+  "author": { "name": "Diffkite contributors" },
+  "license": "MIT"
+}

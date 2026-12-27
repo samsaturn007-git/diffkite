@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diffkite"
+  short_description: "Review Git changes, check intent and hand off work"
+  default_prompt: "Use $diffkite to review my changes against the original request and identify missing evidence."

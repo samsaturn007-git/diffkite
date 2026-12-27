@@ -1,0 +1,3 @@
+{
+  "sensitivePaths": ["src/risk.ts", "src/action.ts", "dist/**"]
+}

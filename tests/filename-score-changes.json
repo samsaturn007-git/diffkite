@@ -1,0 +1,30 @@
+{
+  "4699608c47fd66018f0c768b8b4cc0f97f678631": {
+    "apps/app/src/app/auth/callback.tsx": 35
+  },
+  "e9e15a9a0adb7af798a9b7fe750c1a5c80feafbe": {
+    "src/app/component/login-popup/login-popup.component.ts": 48,
+    "src/app/http/auth.interceptor.ts": 73,
+    "src/app/http/csrf.interceptor.ts": 73,
+    "src/app/http/rate-limit.interceptor.ts": 73,
+    "src/app/page/login/login.component.ts": 48,
+    "src/app/service/account.service.ts": 95,
+    "src/app/service/login.service.ts": 70,
+    "src/main.ts": 80
+  },
+  "63a805f819132aa64dbf7c707a8deb85fe9b8ea7": {
+    "packages/backend/src/auth/auth.const.ts": 43,
+    "packages/backend/src/shared/models/express/RequestWithAuthSession.ts": 35,
+    "packages/backend/src/shared/utils/session-token.const.ts": 51,
+    "packages/backend/src/shared/utils/session-token.model.ts": 35,
+    "packages/frontend/src/components/LoginPage.tsx": 35
+  },
+  "9701175023a75a8e183f1b0a4b55c833b0e191d9": {
+    "client/src/components/Auth/Login.tsx": 43,
+    "client/src/components/Auth/Register.tsx": 58,
+    "src/routes/clients.ts": 88,
+    "src/routes/invoices.ts": 88,
+    "src/routes/stats.ts": 88,
+    "src/routes/transactions.ts": 88
+  }
+}

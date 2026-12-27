@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "diffkite",
+  "version": "0.2.0",
+  "description": "Review Git changes, verify requirements and hand off work between coding agents.",
+  "license": "MIT"
+}

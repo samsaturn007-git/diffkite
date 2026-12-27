@@ -1,0 +1,27 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run package
+      - run: npm test
+      - run: git diff --exit-code -- dist
+      - name: Check the offline installer
+        run: |
+          unzip -q diffkite-*.zip -d "$RUNNER_TEMP/unpacked"
+          HOME="$RUNNER_TEMP/skills" "$RUNNER_TEMP"/unpacked/diffkite-*/install.command
+          node "$RUNNER_TEMP/skills/.agents/skills/diffkite/scripts/diffkite.mjs" review --staged --json
+          node "$RUNNER_TEMP/skills/.claude/skills/diffkite/scripts/diffkite.mjs" review --staged --json

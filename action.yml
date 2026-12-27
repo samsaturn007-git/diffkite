@@ -1,0 +1,20 @@
+name: Diffkite
+description: Rank pull request files by review priority and map direct dependents in JavaScript, TypeScript, Python, Java and Go.
+branding:
+  icon: git-pull-request
+  color: blue
+inputs:
+  github-token:
+    description: GitHub Actions token with contents read and pull requests write
+    required: false
+    default: ${{ github.token }}
+  openai-api-key:
+    description: Optional key to summarize the top 20 files using OpenAI
+    required: false
+  model:
+    description: OpenAI Responses API model for the optional summary
+    required: false
+    default: gpt-4.1-mini
+runs:
+  using: node24
+  main: dist/index.mjs

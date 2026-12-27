@@ -1,0 +1,66 @@
+{
+  "name": "diffkite",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Plan, review and verify Git changes and hand off work between coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "preview": "node scripts/preview.ts",
+    "validate": "node scripts/validate.ts",
+    "diffkite": "node dist/cli.mjs",
+    "setup": "node dist/cli.mjs setup",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@actions/core": "3.0.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@octokit/rest": "22.0.1",
+    "@types/node": "24.19.5",
+    "@vscode/tree-sitter-wasm": "0.3.1",
+    "diff": "10.0.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "jsonc-parser": "3.3.1",
+    "minimatch": "11.0.28",
+    "tar": "8.2.2",
+    "typescript": "7.1.2",
+    "zod": "4.6.7"
+  },
+  "bin": {
+    "diffkite": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    ".github/workflows/diffkite.yml",
+    "skills",
+    "plugin.json",
+    ".claude-plugin/plugin.json",
+    "docs/agents.md",
+    "examples/brief.json",
+    "examples/checkout.mjs",
+    "docs/media/dashboard.png",
+    "docs/media/diffkite.gif",
+    "install.command",
+    "install.cmd",
+    "docs/scoring.md",
+    "docs/dependency-score-changes.md",
+    "examples/*.md",
+    "docs/validation.md",
+    "docs/score-changes.md",
+    "docs/evidence.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samsaturn007-git/diffkite.git"
+  },
+  "homepage": "https://github.com/samsaturn007-git/diffkite#readme",
+  "bugs": "https://github.com/samsaturn007-git/diffkite/issues"
+}

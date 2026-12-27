@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trace an unexpected $6 pickup fee through a Git diff with Diffkite. A 40-second walkthrough with a runnable checkout example.">
+<meta property="og:image" content="https://samsaturn007-git.github.io/diffkite/media/poster.jpg">
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<title>Why does pickup cost $6? · Diffkite</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f3e4;color:#102f30;font:17px/1.55 system-ui,sans-serif;margin:0 auto;width:min(91%,1120px)}
+a,button{color:#006956;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,button:hover,button[aria-current]{color:#102f30;text-decoration:underline}
+header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:clamp(18px,4vh,38px) 0}
+.brand{color:#102f30;text-decoration:none;font-size:32px;font-weight:750;letter-spacing:-.05em;gap:8px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#102f30;box-shadow:6px 6px #102f30}
+button{font:inherit;border:0;background:transparent;padding:8px 0;cursor:pointer}
+small{font:14px ui-monospace,monospace}
+nav{margin:17px 0 25px;font-size:15px}
+footer{border-top:1px solid #102f3033;padding:20px 0 32px;font-size:15px}
+details{margin-bottom:26px;max-width:72ch}
+summary{cursor:pointer;font-weight:650}
+@media(max-width:740px){nav{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 12px}button{text-align:left}header a{font-size:15px}.brand{font-size:28px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://github.com/samsaturn007-git/diffkite"><img src="media/mark.svg" width="35" height="41" alt="">Diffkite</a>
+<a href="https://github.com/samsaturn007-git/diffkite#replay-the-checkout-bug">Try the example ↗</a></header>
+<main>
+<video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="Why does pickup cost $6? A 40-second Git review in Diffkite" src="media/diffkite.mp4">
+<a href="media/diffkite.mp4">Download the walkthrough</a>
+</video>
+<nav aria-label="Jump to a chapter">
+<button data-time="0"><small>00:00</small> The bug</button>
+<button data-time="4.5"><small>00:04</small> Review</button>
+<button data-time="9.5"><small>00:09</small> Impact</button>
+<button data-time="14.5"><small>00:14</small> Verify</button>
+<button data-time="20.5"><small>00:20</small> Tests</button>
+<button data-time="26"><small>00:26</small> Handoff</button>
+<button data-time="33"><small>00:33</small> Launch clip</button>
+</nav>
+<details><summary>Read the walkthrough</summary>
+<p>A shop raises its free shipping threshold from $50 to $75. A $30 pickup order now costs $36, even though pickup should still be free.</p>
+<p>Run <code>diffkite web</code>. Four files changed. The dashboard puts <code>src/checkout.ts</code> first. The cart and receipt both call it. Two tests reference it, but test references add no priority points.</p>
+<p>Run <code>diffkite verify --task ../brief.json</code>. The brief asks to keep pickup free. The diff removed the check that returned zero for pickup. Now all orders below $75 incur a $6 fee.</p>
+<p>Run the tests separately. The delivery threshold passes, but free pickup fails. Record the failed test with <code>diffkite handoff</code> and use <code>diffkite review --resume ../handoff.json</code> in the next agent session on the same branch.</p>
+<p>The last seven seconds contain fast cuts around a stationary kite. The soundtrack is instrumental with keyboard taps.</p>
+</details>
+</main>
+<footer><a href="https://github.com/samsaturn007-git/diffkite#start-a-review">Get Diffkite</a><a href="media/diffkite.mp4" download>Download demo · 40s</a><a href="media/launch.mp4" download>Download launch clip · 7s</a></footer>
+<script>
+const video = document.querySelector('video')
+const jumps = Array.from(document.querySelectorAll('button'))
+for (const button of jumps) button.onclick = () => {
+  video.currentTime = Number(button.dataset.time)
+  video.play()
+}
+video.ontimeupdate = () => {
+  const active = jumps.filter(button => Number(button.dataset.time) <= video.currentTime).pop()
+  for (const button of jumps) {
+    if (button === active) button.setAttribute('aria-current','step')
+    else button.removeAttribute('aria-current')
+  }
+}
+</script>
+</body>
+</html>

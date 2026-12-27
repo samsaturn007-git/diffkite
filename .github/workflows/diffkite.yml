@@ -1,0 +1,27 @@
+name: Diffkite
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: diffkite-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # Run only the trusted Action. Never check out or execute the PR branch here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: ./
+        # To opt in, create the repository secret and uncomment both lines.
+        # with:
+        #   openai-api-key: ${{ secrets.OPENAI_API_KEY }}

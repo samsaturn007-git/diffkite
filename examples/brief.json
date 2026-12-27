@@ -1,0 +1,25 @@
+{
+  "requirements": [
+    {
+      "text": "Add Google login",
+      "paths": ["src/auth/**"],
+      "contains": ["googleLogin"],
+      "tests": ["Google login succeeds", "Canceled sign-in leaves no session"]
+    },
+    {
+      "text": "Keep email login working",
+      "paths": ["src/auth/login.ts"],
+      "preserve": ["emailLogin"],
+      "tests": ["Existing email login"]
+    }
+  ],
+  "scope": ["src/auth/**", "tests/auth/**"],
+  "decisions": ["Reuse the existing session provider."],
+  "conventions": ["Keep identity-provider adapters in src/auth."],
+  "procedures": ["Use local fixtures for sign-in tests."],
+  "mistakes": ["Check account linking when an email address already exists."],
+  "completed": [],
+  "outstanding": [],
+  "risks": [],
+  "results": []
+}

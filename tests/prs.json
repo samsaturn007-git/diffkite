@@ -1,0 +1,73 @@
+[
+  {
+    "url": "https://github.com/bQuery/bQuery/pull/69",
+    "author": "copilot-swe-agent",
+    "head": "52a01fa87c123a5b59b319407c134f3ddd3650b6",
+    "lines": 22777,
+    "files": 105
+  },
+  {
+    "url": "https://github.com/martins-vds/cron-reminder/pull/1",
+    "author": "copilot-swe-agent",
+    "head": "4699608c47fd66018f0c768b8b4cc0f97f678631",
+    "lines": 19130,
+    "files": 69
+  },
+  {
+    "url": "https://github.com/cjmalloy/jasper-ui/pull/1477",
+    "author": "copilot-swe-agent",
+    "head": "e9e15a9a0adb7af798a9b7fe750c1a5c80feafbe",
+    "lines": 46182,
+    "files": 549
+  },
+  {
+    "url": "https://github.com/clarkemoyer/technologyadoptionbarriers.org/pull/1467",
+    "author": "copilot-swe-agent",
+    "head": "f60f722dd0256a2244152dc256688dcbb3258172",
+    "lines": 33718,
+    "files": 80,
+    "unparsed": 16
+  },
+  {
+    "url": "https://github.com/ngx-vest-forms/ngx-vest-forms/pull/60",
+    "author": "copilot-swe-agent",
+    "head": "4571164256614b427c3dda6ea38237b7877e32fe",
+    "lines": 73598,
+    "files": 195
+  },
+  {
+    "url": "https://github.com/dev-chat/mocker/pull/202",
+    "author": "copilot-swe-agent",
+    "head": "63a805f819132aa64dbf7c707a8deb85fe9b8ea7",
+    "lines": 20876,
+    "files": 53
+  },
+  {
+    "url": "https://github.com/ivakalol/instant-paste/pull/1",
+    "author": "copilot-swe-agent",
+    "head": "4adb0ee0fb413fdb87f2c7881436a4d84bcdfd48",
+    "lines": 22374,
+    "files": 30
+  },
+  {
+    "url": "https://github.com/TOPOSV/Fakturace/pull/1",
+    "author": "copilot-swe-agent",
+    "head": "9701175023a75a8e183f1b0a4b55c833b0e191d9",
+    "lines": 29677,
+    "files": 81
+  },
+  {
+    "url": "https://github.com/TechQuery/GitHub/pull/2",
+    "author": "copilot-swe-agent",
+    "head": "c5b29a4a3aaae3710022e7c643adb2c0631069ad",
+    "lines": 15377,
+    "files": 58
+  },
+  {
+    "url": "https://github.com/microting/ng2-dragula/pull/60",
+    "author": "copilot-swe-agent",
+    "head": "888507100b5c9a7956094d9f6710e61fb18760e1",
+    "lines": 37707,
+    "files": 49
+  }
+]
