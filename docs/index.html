@@ -173,10 +173,21 @@
       <div class="wrap">
         <div>
           <h2 id="skills-heading">Claude Code &amp; <br>Codex skills</h2>
-          <p>Install both skills with one command. Open a new session in your Git project, then paste a prompt to start a review.</p>
-          <button class="command" data-copy title="Copy install command">
-            <code>npx diffkite setup</code><span class="copy-icon"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></span>
-          </button>
+          <p>Pick one installer. Open a new session in your Git project, then paste a prompt to start a review.</p>
+          <div class="installers">
+            <div>
+              <h3>Choose your agents with <a href="https://skills.sh/samsaturn007-git/diffkite">skills.sh <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+              <button class="command" data-copy title="Copy skills.sh install command">
+                <code>npx skills add samsaturn007-git/diffkite</code><span class="copy-icon"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></span>
+              </button>
+            </div>
+            <div>
+              <h3>Or install for both agents with npm</h3>
+              <button class="command alternate" data-copy title="Copy npm skills install command">
+                <code>npx diffkite setup</code><span class="copy-icon"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></span>
+              </button>
+            </div>
+          </div>
           <a class="text-link" href="https://github.com/samsaturn007-git/diffkite/blob/main/docs/agents.md">Explore all nine skill modes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
         <div class="prompts">
@@ -205,6 +216,7 @@
     <nav aria-label="Resources">
       <a href="https://github.com/samsaturn007-git/diffkite">GitHub</a>
       <a href="https://www.npmjs.com/package/diffkite">npm</a>
+      <a href="https://skills.sh/samsaturn007-git/diffkite/diffkite">skills.sh</a>
       <a href="https://github.com/samsaturn007-git/diffkite/releases/latest">Releases</a>
       <a href="media/launch.mp4" download>Launch film <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
       <a href="https://github.com/samsaturn007-git/diffkite/blob/main/LICENSE">MIT license</a>

@@ -14,13 +14,15 @@ You need **Git and Node.js 24+** with npm on macOS, Linux or Windows.
 npm install -g diffkite
 ```
 
-**Install the Claude Code and Codex skills** in one command. You can skip the global CLI install if you only want the skills.
+**Install the agent skill** with [skills.sh](https://skills.sh/samsaturn007-git/diffkite). Run this in your project and choose your agents and install scope if prompted.
 
 ```sh
-npx diffkite setup
+npx skills add samsaturn007-git/diffkite
 ```
 
-Open a new session and try `/diffkite review` in Claude Code or `$diffkite review` in Codex. The parsers and dashboard are bundled. Local reviews work offline without an API key.
+Open a new session and try `/diffkite review` in Claude Code or `$diffkite review` in Codex. The skill includes the CLI, parsers and dashboard. Local reviews work offline without an API key or a global install.
+
+Prefer to set up both agents for your user account with npm? Use [`npx diffkite setup`](#claude-code-and-codex) instead.
 
 <details>
 <summary>Try it with npx, update, uninstall or get the offline ZIP</summary>
@@ -31,8 +33,15 @@ Try the demo without installing the CLI globally. Use `npx diffkite review` to i
 npx diffkite demo
 ```
 
-- **Update** the CLI with `npm install -g diffkite@latest`. Refresh the skills with `npx diffkite@latest setup`.
-- **Uninstall** the skills with `npx diffkite setup --remove`. Remove the global CLI with `npm uninstall -g diffkite`.
+Use the installer you chose originally.
+
+| Installed with | Update | Uninstall |
+| --- | --- | --- |
+| skills.sh | `npx skills update diffkite` | `npx skills remove diffkite` |
+| Diffkite setup | `npx diffkite@latest setup` | `npx diffkite setup --remove` |
+| Global CLI | `npm install -g diffkite@latest` | `npm uninstall -g diffkite` |
+
+For a global skills.sh install, add `-g` to the skills update or remove command.
 
 For an offline install, download `diffkite.tgz` or `diffkite.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/samsaturn007-git/diffkite/releases/latest). Compare the file’s SHA-256 digest with the listed value. Install the local tarball with `npm install -g --offline ./diffkite.tgz` or extract the ZIP and run `node dist/cli.mjs` from its folder. The ZIP’s `install.command` and `install.cmd` install the agent skills.
 
@@ -90,7 +99,13 @@ Restore the pickup check in `src/checkout.ts` above the return statement. Rerun 
 
 ## Claude Code and Codex
 
-Already installed the CLI? Run **`diffkite setup`**. For a **skills-only install**, this single command installs both skills without a global CLI.
+Choose one installer per agent. The [skills.sh installer](https://skills.sh/samsaturn007-git/diffkite/diffkite) lets you select individual agents. To target Claude Code and Codex explicitly in a project, run this from the project root.
+
+```sh
+npx skills add samsaturn007-git/diffkite -a claude-code -a codex
+```
+
+Alternatively, use Diffkite’s npm installer for both agents across your projects. If you already have the global CLI, `diffkite setup` does the same thing.
 
 ```sh
 npx diffkite setup
@@ -109,7 +124,7 @@ The example below shows prompts for Claude Code and Codex with excerpts from the
 
 ![Animated terminal demo of saving the failed pickup check with the Claude Code skill and reopening the same handoff with the Codex skill.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/skills.gif)
 
-Append `--agent claude` or `--agent codex` to target one agent. Use `--project` for a repository install. The [agent guide](docs/agents.md) covers all nine modes, [structured briefs](examples/brief.json), JSON output, hooks and the read-only MCP tool.
+With `diffkite setup`, append `--agent claude` or `--agent codex` to target one agent. Use `--project` for a repository install. The [agent guide](docs/agents.md) covers all nine modes, [structured briefs](examples/brief.json), JSON output, hooks and the read-only MCP tool.
 
 ## Review your own changes
 
@@ -168,6 +183,6 @@ npm run package
 npm test
 ```
 
-Packaging rebuilds both entry points in `dist/` and stages the CLI tarball, offline ZIP, demo MP4 and SHA-256 checksums in `release/`. Commit the rebuilt files alongside source changes. Run `npm run --silent preview -- PR_URL` to preview the Action’s comment.
+Packaging rebuilds `dist/`, refreshes the standalone skill in `skills/diffkite/`, and stages the CLI tarball, offline ZIP, demo MP4 and SHA-256 checksums in `release/`. Commit the rebuilt files alongside source changes. Run `npm run --silent preview -- PR_URL` to preview the Action’s comment.
 
 [MIT license](LICENSE) · [Agent guide](docs/agents.md) · [Reviewer feedback](docs/evidence.md) · [Release notes](https://github.com/samsaturn007-git/diffkite/releases/latest)

@@ -2,13 +2,29 @@
 
 ## Install once
 
-Use Git and Node.js 24 or newer with npm. Install both skills from [npm](https://www.npmjs.com/package/diffkite) in one command. If you already have the CLI, you can also run `diffkite setup`.
+Use Git and Node.js 24 or newer with npm. Choose **one installer per agent** to avoid duplicate skills. Both include the CLI, dashboard, parsers and licenses. Start a fresh session in your Git project after installation.
+
+### Install with skills.sh
+
+Run the [Diffkite skill](https://skills.sh/samsaturn007-git/diffkite/diffkite) installer from your project. Choose the agents and scope if prompted.
+
+```sh
+npx skills add samsaturn007-git/diffkite
+```
+
+To select both Claude Code and Codex explicitly, append `-a claude-code -a codex`. Use `-g` to install across projects. A project installation adds the skill under `.agents/skills/diffkite/` and records its source in `skills-lock.json`. The installer can link agent-specific paths to this copy.
+
+Check the installation with `npx skills list`, update it with `npx skills update diffkite`, or remove it with `npx skills remove diffkite`. For a global installation, include `-g` on these commands too.
+
+### Install with Diffkite setup
+
+To install for both agents across projects directly from [npm](https://www.npmjs.com/package/diffkite), use this command. If you already have the CLI, you can also run `diffkite setup`.
 
 ```sh
 npx diffkite setup
 ```
 
-For an offline install, extract [diffkite.zip](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.zip) and run `node dist/cli.mjs setup` in the extracted folder. Setup copies the shared skill, its local CLI, the dashboard, parsers and licenses to both user skill locations. After download, setup runs locally without post-install scripts, API calls or global npm dependencies. Start a new agent session in the target repository.
+For an offline install, extract [diffkite.zip](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.zip) and run `node dist/cli.mjs setup` in the extracted folder. The locations and flags below apply to Diffkite setup.
 
 | Target | Default location | `--project` location | Prompt |
 | --- | --- | --- | --- |
