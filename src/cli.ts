@@ -7,9 +7,11 @@ import { compact, markdown, modes, readHistory, type Mode } from './guide.ts'
 import { task } from './intent.ts'
 import { setup, setupGitHub } from './setup.ts'
 import { mcp, web } from './server.ts'
+import { demo } from './demo.ts'
 
 const help = `Diffkite · Review changes and check what an agent delivered
 
+  diffkite demo [--path]    Review a sample checkout, or keep it and print its path
   diffkite setup [--agent both|claude|codex] [--project] [--remove]
   diffkite [review|plan|verify|impact|test|fix|explain|ship|handoff] [options]
   diffkite web [--port N]     Open a local dashboard at the printed URL
@@ -64,7 +66,7 @@ function json(file: string) {
 async function main() {
   const { values: v, positionals: [command = 'review', ...rest] } = parseArgs({
     allowPositionals: true, options: {
-      help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' }, json: flag, format: str, check: flag, compact: flag,
+      help: { ...flag, short: 'h' }, version: { ...flag, short: 'v' }, json: flag, format: str, check: flag, compact: flag, path: flag,
       output: { ...str, short: 'o' }, save: str, since: str, resume: str, project: flag, agent: str, remove: flag,
       staged: flag, unstaged: flag, tracked: flag, base: str, head: str, pr: str, port: str,
       intent: multi, 'intent-file': str, task: str, scope: multi, memory: str, decision: multi,
@@ -74,6 +76,11 @@ async function main() {
   if (v.version) return console.log('0.2.0')
   if (v.help || command === 'help') return console.log(help)
   if (rest.length && !['plan', 'verify', 'handoff'].includes(command)) throw new Error('Unexpected arguments. Try diffkite --help.')
+  if (command === 'demo') {
+    if (Object.keys(v).some(name => name !== 'path')) throw new Error('Use diffkite demo or diffkite demo --path.')
+    return console.log(await demo(Boolean(v.path)))
+  }
+  if (v.path) throw new Error('Use --path only with diffkite demo.')
   if (command === 'setup') return console.log(setup(v.agent, v.project, v.remove))
   if (command === 'github') return console.log(setupGitHub())
   if (command === 'mcp') return mcp()

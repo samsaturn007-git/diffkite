@@ -19,9 +19,15 @@ jobs:
       - run: npm run package
       - run: npm test
       - run: git diff --exit-code -- dist
+      - name: Verify release files and install the CLI without registry access
+        run: |
+          (cd release && sha256sum --check SHA256SUMS.txt)
+          npm install --global --offline --ignore-scripts --prefix "$RUNNER_TEMP/cli" ./release/diffkite.tgz
+          test "$("$RUNNER_TEMP/cli/bin/diffkite" --version)" = "$(node -p "require('./package.json').version")"
+          "$RUNNER_TEMP/cli/bin/diffkite" demo | grep -F 'Keep pickup free'
       - name: Check the offline installer
         run: |
-          unzip -q diffkite-*.zip -d "$RUNNER_TEMP/unpacked"
+          unzip -q release/diffkite.zip -d "$RUNNER_TEMP/unpacked"
           HOME="$RUNNER_TEMP/skills" "$RUNNER_TEMP"/unpacked/diffkite-*/install.command
           node "$RUNNER_TEMP/skills/.agents/skills/diffkite/scripts/diffkite.mjs" review --staged --json
           node "$RUNNER_TEMP/skills/.claude/skills/diffkite/scripts/diffkite.mjs" review --staged --json

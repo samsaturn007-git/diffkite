@@ -7,3 +7,4 @@ airisk-*.tgz
 airisk-*.zip
 diffkite-*.tgz
 diffkite-*.zip
+/release/

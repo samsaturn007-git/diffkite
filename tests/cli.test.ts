@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test, { type TestContext } from 'node:test'
@@ -26,6 +26,28 @@ function workspace(t: TestContext) {
   }
   return { home, cwd, run }
 }
+
+test('demo uses a disposable checkout, protects the caller and can keep a working sample', t => {
+  const { home, cwd, run } = workspace(t)
+  const temp = join(home, 'demo temp')
+  mkdirSync(temp)
+  const env = { ...process.env, TMPDIR: temp, TEMP: temp, TMP: temp, GIT_DIR: join(cwd, '.git'),
+    GIT_WORK_TREE: cwd, GIT_INDEX_FILE: join(cwd, 'caller.index') }
+  const demo = (...args: string[]) => execFileSync(process.execPath, [cli, 'demo', ...args], { env, cwd: home, encoding: 'utf8' })
+  const output = demo()
+  assert.match(output, /100 +src\/checkout\.ts +Read closely/)
+  assert.match(output, /conflict +Keep pickup free/)
+  assert.deepEqual(readdirSync(temp), [])
+  const repo = demo('--path').trim()
+  assert.ok(existsSync(join(repo, '.git')))
+  const json = execFileSync(process.execPath, [cli, 'verify', '--task', '../brief.json', '--json'], { cwd: repo, encoding: 'utf8' })
+  const guide: Guide = JSON.parse(json)
+  assert.deepEqual(guide.files.map(f => f.score), [100, 40, 20, 5])
+  assert.equal(guide.verification.requirements[1]?.status, 'conflict')
+  assert.deepEqual(readdirSync(cwd).sort(), ['.git', 'auth.test.ts', 'auth.ts'])
+  assert.equal(run(cli, 'demo', '--staged').status, 1)
+  assert.equal(run(cli, 'review', '--path').status, 1)
+})
 
 test('portable installer works offline, passes a handoff between agents and protects existing skills', t => {
   const { home, cwd, run } = workspace(t)
