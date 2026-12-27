@@ -9,9 +9,16 @@ const [pkg] = JSON.parse(execFileSync(process.execPath, [process.env.npm_execpat
 }))
 const root = 'diffkite-' + pkg.version
 const entries = {}
-for (const file of pkg.files) {
-  const mode = file.path === 'install.command' || file.path === 'dist/cli.mjs' ? 0o100755 : 0o100644
-  entries[root + '/' + file.path] = [readFileSync(file.path), {
+// The npm README loads illustrations from GitHub. Keep local copies in the offline ZIP.
+const media = 'https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/'
+const images = ['header.png', 'diffkite.gif', 'terminal.gif', 'skills.gif', 'dashboard.png']
+const paths = [...pkg.files.map(f => f.path), ...images.map(name => 'docs/media/' + name)]
+for (const path of paths) {
+  const mode = path === 'install.command' || path === 'dist/cli.mjs' ? 0o100755 : 0o100644
+  const data = path === 'README.md'
+    ? Buffer.from(readFileSync(path, 'utf8').replaceAll(media, 'docs/media/'))
+    : readFileSync(path)
+  entries[root + '/' + path] = [data, {
     os: 3, attrs: mode << 16, mtime: new Date(1980, 0, 1),
   }]
 }

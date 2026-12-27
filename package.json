@@ -1,8 +1,19 @@
 {
   "name": "diffkite",
   "version": "0.2.0",
-  "private": true,
-  "description": "Plan, review and verify Git changes and hand off work between coding agents.",
+  "description": "Rank files in a Git diff, trace callers and check changes against a brief in the terminal, Claude Code or Codex.",
+  "keywords": [
+    "git",
+    "diff",
+    "code-review",
+    "cli",
+    "claude-code",
+    "codex",
+    "agent-skills"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -46,9 +57,6 @@
     "docs/agents.md",
     "examples/brief.json",
     "examples/checkout.mjs",
-    "docs/media/dashboard.png",
-    "docs/media/header.png",
-    "docs/media/*.gif",
     "install.command",
     "install.cmd",
     "docs/scoring.md",

@@ -1,4 +1,4 @@
-![Diffkite — Know which file to read first.](docs/media/header.png)
+![Diffkite — Know which file to read first.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/header.png)
 
 **Diffkite** ranks the files in a Git diff, shows which code calls them, and checks the changes against your original request. Start in the terminal, open the local dashboard, or pick up the same review in Claude Code or Codex.
 
@@ -6,26 +6,33 @@
 
 ## Install
 
-With **Git and Node.js 24+** installed, run this in your terminal on macOS, Linux or Windows.
+You need **Git and Node.js 24+** with npm on macOS, Linux or Windows.
+
+**Install the CLI** from [npm](https://www.npmjs.com/package/diffkite) and run `diffkite demo` to try the sample checkout.
 
 ```sh
-npm install -g https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz
+npm install -g diffkite
 ```
 
-Run **`diffkite demo`** anywhere to try it. The release includes the parsers and dashboard. Local reviews work offline without an API key.
+**Install the Claude Code and Codex skills** in one command. You can skip the global CLI install if you only want the skills.
 
-[Install just the agent skills](#claude-code-and-codex) · [Download the offline ZIP](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.zip)
+```sh
+npx diffkite setup
+```
+
+Open a new session and try `/diffkite review` in Claude Code or `$diffkite review` in Codex. The parsers and dashboard are bundled. Local reviews work offline without an API key.
 
 <details>
-<summary>Try it without a global install, update, or uninstall</summary>
+<summary>Try it with npx, update, uninstall or get the offline ZIP</summary>
 
-If your account cannot write to npm’s global directory, run the demo with npx. Replace `demo` with `review` to inspect a Git repository.
+Try the demo without installing the CLI globally. Use `npx diffkite review` to inspect your own Git repository.
 
 ```sh
-npx -y https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz demo
+npx diffkite demo
 ```
 
-To update, repeat the install command. If you also use the skills, refresh them with `diffkite setup`. To uninstall, remove any skills you installed with `diffkite setup --remove` before running `npm uninstall -g diffkite`.
+- **Update** the CLI with `npm install -g diffkite@latest`. Refresh the skills with `npx diffkite@latest setup`.
+- **Uninstall** the skills with `npx diffkite setup --remove`. Remove the global CLI with `npm uninstall -g diffkite`.
 
 For an offline install, download `diffkite.tgz` or `diffkite.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/samsaturn007-git/diffkite/releases/latest). Compare the file’s SHA-256 digest with the listed value. Install the local tarball with `npm install -g --offline ./diffkite.tgz` or extract the ZIP and run `node dist/cli.mjs` from its folder. The ZIP’s `install.command` and `install.cmd` install the agent skills.
 
@@ -35,7 +42,7 @@ For an offline install, download `diffkite.tgz` or `diffkite.zip` and `SHA256SUM
 
 A shop raises its free shipping threshold from $50 to $75. The delivery test passes, yet a customer picking up a $30 order pays $36. Follow the change from the dashboard to the failing test and the handoff.
 
-![Animated walkthrough of Diffkite ranking checkout.ts first, tracing its callers, finding the missing pickup check and passing the failed test to Codex.](docs/media/diffkite.gif)
+![Animated walkthrough of Diffkite ranking checkout.ts first, tracing its callers, finding the missing pickup check and passing the failed test to Codex.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/diffkite.gif)
 
 *40 seconds · The final seven seconds use rapid cuts.* [Download the MP4 with sound](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite-demo.mp4)
 
@@ -47,7 +54,7 @@ diffkite demo
 
 Diffkite builds a temporary Git repository, reviews the four changed files against a brief, and removes the sample afterward. It leaves your project untouched.
 
-![Terminal demo showing the review order, the missing pickup condition and the separate Node test that expects zero but receives six.](docs/media/terminal.gif)
+![Terminal demo showing the review order, the missing pickup condition and the separate Node test that expects zero but receives six.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/terminal.gif)
 
 ### Replay the checkout bug
 
@@ -86,7 +93,7 @@ Restore the pickup check in `src/checkout.ts` above the return statement. Rerun 
 Already installed the CLI? Run **`diffkite setup`**. For a **skills-only install**, this single command installs both skills without a global CLI.
 
 ```sh
-npx -y https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz setup
+npx diffkite setup
 ```
 
 Start a new agent session in your Git project. Enter the prompts in the agent’s input box.
@@ -100,7 +107,7 @@ Start a new agent session in your Git project. Enter the prompts in the agent’
 
 The example below shows prompts for Claude Code and Codex with excerpts from the reports produced by their installed skills. The handoff keeps the brief, decisions, and reported test results. Share the branch or patch separately when you switch machines.
 
-![Animated terminal demo of saving the failed pickup check with the Claude Code skill and reopening the same handoff with the Codex skill.](docs/media/skills.gif)
+![Animated terminal demo of saving the failed pickup check with the Claude Code skill and reopening the same handoff with the Codex skill.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/skills.gif)
 
 Append `--agent claude` or `--agent codex` to target one agent. Use `--project` for a repository install. The [agent guide](docs/agents.md) covers all nine modes, [structured briefs](examples/brief.json), JSON output, hooks and the read-only MCP tool.
 
@@ -120,7 +127,7 @@ Open the local URL printed by `diffkite web`. Use **Test plan** to select checks
 <details>
 <summary>See the dashboard and learn how to read a report</summary>
 
-![Four changed files in the dashboard. Checkout ranks first with two direct callers and two test references.](docs/media/dashboard.png)
+![Four changed files in the dashboard. Checkout ranks first with two direct callers and two test references.](https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/dashboard.png)
 
 - **Review** groups files into *Read closely* (65–100), *Skim* (25–64), and *Lower review priority* (0–24). The [score](docs/scoring.md) guides reading order. It cannot predict whether a file contains a bug.
 - **Impact** follows imports in JavaScript, TypeScript, Python, Java and Go. Dynamic dependencies can be missed. Test references add zero points. See [coverage and limits](docs/scoring.md#coverage).

@@ -2,10 +2,10 @@
 
 ## Install once
 
-Use Git and Node.js 24 or newer. If you have the CLI, run `diffkite setup`. To install both skills directly from the latest GitHub release, run the following command.
+Use Git and Node.js 24 or newer with npm. Install both skills from [npm](https://www.npmjs.com/package/diffkite) in one command. If you already have the CLI, you can also run `diffkite setup`.
 
 ```sh
-npx -y https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz setup
+npx diffkite setup
 ```
 
 For an offline install, extract [diffkite.zip](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.zip) and run `node dist/cli.mjs setup` in the extracted folder. Setup copies the shared skill, its local CLI, the dashboard, parsers and licenses to both user skill locations. After download, setup runs locally without post-install scripts, API calls or global npm dependencies. Start a new agent session in the target repository.
@@ -17,9 +17,9 @@ For an offline install, extract [diffkite.zip](https://github.com/samsaturn007-g
 
 - Select an agent with `--agent codex` or `--agent claude`. The default is `both`.
 - For a project install, run the CLI from the target Git repository. Project installs create visible files, including a copy of the runtime for each agent. Choose user scope to keep these files outside the diff.
-- Repeat setup with the same flags for an update. Add `--remove` to remove that scope. If the installer reports edited files, back up the existing folder and move it aside. It checks a file manifest before replacing anything.
+- Run `npx diffkite@latest setup` with the same flags for an update. Add `--remove` to remove that scope. If the installer reports edited files, back up the existing folder and move it aside. It checks a file manifest before replacing anything.
 - To try the plugin without a persistent Claude install, launch `claude --plugin-dir /absolute/path/to/Diffkite` and use `/diffkite:diffkite review`. The repository also includes a [portable plugin manifest](../plugin.json) for [Codex plugin packaging](https://developers.openai.com/codex/plugins/build/). Use one installation method at a time to avoid duplicate discovery.
-- For the terminal command, download [diffkite.tgz](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz) and run `npm install --global --offline ./diffkite.tgz`. Run `diffkite setup` if the skills are not installed. Remove the CLI with `npm uninstall --global diffkite`. You can also run `node /absolute/path/to/Diffkite/dist/cli.mjs` or the installed skill’s `scripts/diffkite.mjs` directly.
+- Install the CLI with `npm install -g diffkite` or try `npx diffkite demo` without a global install. For offline use, download [diffkite.tgz](https://github.com/samsaturn007-git/diffkite/releases/latest/download/diffkite.tgz) and run `npm install --global --offline ./diffkite.tgz`. Remove the CLI with `npm uninstall -g diffkite`.
 
 ## Moving from AIRISK
 
