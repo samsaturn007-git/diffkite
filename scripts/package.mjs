@@ -11,7 +11,7 @@ const root = 'diffkite-' + pkg.version
 const entries = {}
 // The npm README loads illustrations from GitHub. Keep local copies in the offline ZIP.
 const media = 'https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/'
-const images = ['header.png', 'diffkite.gif', 'terminal.gif', 'skills.gif', 'dashboard.png']
+const images = ['header.png', 'product-demo.jpg', 'diffkite.gif', 'terminal.gif', 'skills.gif', 'dashboard.png']
 const paths = [...pkg.files.map(f => f.path), ...images.map(name => 'docs/media/' + name)]
 for (const path of paths) {
   const mode = path === 'install.command' || path === 'dist/cli.mjs' ? 0o100755 : 0o100644

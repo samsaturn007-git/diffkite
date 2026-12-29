@@ -4,6 +4,13 @@
 
 [Website](https://samsaturn007-git.github.io/diffkite/) · [Install](#install) · [40-second walkthrough](#why-does-pickup-cost-6) · [Terminal demo](#terminal-demo) · [Claude Code and Codex](#claude-code-and-codex) · [GitHub PRs](#review-a-pull-request) · [Releases](https://github.com/samsaturn007-git/diffkite/releases)
 
+<p align="center">
+  <a href="https://samsaturn007-git.github.io/diffkite/media/product-demo.mp4">
+    <img src="https://raw.githubusercontent.com/samsaturn007-git/diffkite/main/docs/media/product-demo.jpg" width="560" alt="Who added $6 to pickup? Diffkite traces the charge to a missing line in checkout.ts."><br>
+    <strong>▶ Watch the 30-second product demo</strong>
+  </a>
+</p>
+
 ## Install
 
 You need **Git and Node.js 24+** with npm on macOS, Linux or Windows.
